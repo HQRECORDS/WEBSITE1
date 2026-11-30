@@ -25,6 +25,8 @@
   --f-lyric:"Cormorant Garamond", "Garamond", Georgia, serif;
   --f-ui:"IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --f-stamp:"VT323", ui-monospace, monospace;
+  --develop-time:3.2s;                     /* the "exposure" fade on every page photo */
+  --develop-ease:linear;                   /* shape lives in the keyframes: sharp drop, then a long flat settle */
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -60,14 +62,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:min(92vh,880px);display:grid;overflow:hidden;background:#000}
 .hero picture,.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero img{object-position:50% 40%;animation:develop 2.6s cubic-bezier(.2,.7,.2,1) both}
-@keyframes develop{0%{filter:brightness(3.2) contrast(.55) saturate(.2) blur(2px)}35%{filter:brightness(1.9) contrast(.75) saturate(.6) blur(.5px)}100%{filter:none}}
+.hero img{object-position:50% 40%;animation:develop var(--develop-time) var(--develop-ease) both}
+@keyframes develop{0%{filter:brightness(3.20) contrast(0.55) saturate(0.20) blur(2.00px)}4%{filter:brightness(2.71) contrast(0.65) saturate(0.38) blur(1.56px)}8%{filter:brightness(2.33) contrast(0.73) saturate(0.52) blur(1.21px)}13%{filter:brightness(1.97) contrast(0.80) saturate(0.65) blur(0.89px)}19%{filter:brightness(1.67) contrast(0.86) saturate(0.76) blur(0.61px)}26%{filter:brightness(1.43) contrast(0.91) saturate(0.84) blur(0.39px)}35%{filter:brightness(1.24) contrast(0.95) saturate(0.91) blur(0.22px)}46%{filter:brightness(1.12) contrast(0.98) saturate(0.96) blur(0.11px)}60%{filter:brightness(1.05) contrast(0.99) saturate(0.98) blur(0.04px)}78%{filter:brightness(1.01) contrast(1.00) saturate(1.00) blur(0.01px)}100%{filter:brightness(1.00) contrast(1.00) saturate(1.00) blur(0.00px)}}
 .hero::after{content:"";position:absolute;inset:0;background:
   radial-gradient(120% 70% at 50% 0%,rgba(10,18,24,.15),rgba(10,18,24,.55) 70%),
   linear-gradient(to bottom,rgba(10,18,24,.55),transparent 30%,transparent 55%,var(--ink));}
 .hero-copy{position:relative;z-index:2;align-self:end;text-align:center;padding-top:clamp(320px,52vh,520px);padding-bottom:clamp(56px,9vh,96px);display:grid;gap:18px;justify-items:center}
 .name{font-family:var(--f-display);font-style:italic;font-weight:400;font-size:clamp(64px,13vw,188px);line-height:.86;letter-spacing:-.02em;margin:0;
-  text-shadow:0 0 40px rgba(255,240,230,.25);animation:bloom 2.6s ease-out both}
+  text-shadow:0 0 40px rgba(255,240,230,.25);animation:bloom var(--develop-time) cubic-bezier(.1,.8,.2,1) both}
 @keyframes bloom{0%{text-shadow:0 0 60px #fff,0 0 120px #fff;opacity:.4}100%{text-shadow:0 0 40px rgba(255,240,230,.25);opacity:1}}
 .tag{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;color:var(--bone)}
 .tag span+span::before{content:"/";margin-right:14px;opacity:.5}
@@ -123,7 +125,7 @@ h2{font-family:var(--f-display);font-style:italic;font-weight:400;font-size:clam
 
 /* music: coming soon */
 .soon{position:relative;min-height:min(100vh,900px);display:grid;align-items:end;overflow:hidden;background:#000}
-.soon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;animation:develop 2.4s cubic-bezier(.2,.7,.2,1) both}
+.soon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;animation:develop var(--develop-time) var(--develop-ease) both}
 .soon::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,18,24,.6),transparent 40%,rgba(10,18,24,.85))}
 .soon-copy{position:relative;z-index:2;text-align:center;padding-bottom:clamp(64px,12vh,120px);display:grid;gap:8px;justify-items:center}
 .soon-copy .eyebrow{margin:0;color:var(--bone);opacity:.8}
@@ -142,7 +144,7 @@ footer .mark{font-size:40px}
 /* ---------- tour view ---------- */
 /* height follows width (photo is 4:3) so wide screens show her whole figure, not a sliver of skirt */
 .tour-hero{position:relative;height:max(420px,50vw);display:grid;align-items:end;overflow:hidden;background:#000}
-.tour-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 51%;animation:develop 2s cubic-bezier(.2,.7,.2,1) both}
+.tour-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 51%;animation:develop var(--develop-time) var(--develop-ease) both}
 .tour-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,18,24,.5),transparent 35%,var(--ink) 98%)}
 .tour-hero .inner{position:relative;z-index:2;width:100%;padding-bottom:36px;text-align:right}
 .tour-hero h1{font-family:var(--f-display);font-style:italic;font-weight:400;font-size:clamp(64px,12vw,160px);line-height:.9;margin:0;letter-spacing:-.02em}
