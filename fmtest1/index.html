@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Fiona Mac</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,400;1,6..96,500&family=Cormorant+Garamond:ital,wght@0,400;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one night-lake world. Full-bleed photo hero that "develops" out of overexposure,
+   then quiet stacked bands on deep blue-black; tour is its own view (#tour). */
+:root{
+  --ink:#0a1218;        /* lake at blue hour, after dark */
+  --deep:#111d25;       /* raised band */
+  --rule:#24343e;       /* hairlines */
+  --bone:#ece5d9;       /* sweater wool, paper */
+  --mist:#8c9ca4;       /* cloud grey-blue, secondary text */
+  --gel:#e3283f;        /* red gel light from the shoot */
+  --stamp:#ff9a3c;      /* camcorder date stamp */
+  --f-display:"Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --f-lyric:"Cormorant Garamond", "Garamond", Georgia, serif;
+  --f-ui:"IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --f-stamp:"VT323", ui-monospace, monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--bone);font-family:var(--f-ui);font-size:13px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.inner{max-width:1180px;margin-inline:auto}
+.caps{text-transform:uppercase;letter-spacing:.22em;font-size:11px}
+:focus-visible{outline:1px solid var(--bone);outline-offset:4px}
+
+/* film grain over everything */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.13;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--ink)}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:30;transition:background .4s}
+.nav.solid{background:color-mix(in srgb,var(--ink) 88%,transparent);backdrop-filter:blur(8px)}
+.nav .inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}
+.mark{font-family:var(--f-display);font-style:italic;font-size:22px;text-decoration:none;letter-spacing:.01em}
+.links{display:flex;gap:28px;align-items:center}
+.links a{text-decoration:none;opacity:.78;transition:opacity .2s}
+.links a:hover,.links a[aria-current="page"]{opacity:1}
+.links a[aria-current="page"]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.socials{display:flex;gap:16px;align-items:center}
+.socials a{display:grid;place-items:center;width:28px;height:28px;opacity:.8;transition:opacity .2s,transform .2s}
+.socials a:hover{opacity:1;transform:translateY(-1px)}
+.socials svg{width:16px;height:16px;fill:currentColor}
+@media (max-width:720px){.nav .socials{display:none}.links{gap:18px}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:min(92vh,880px);display:grid;overflow:hidden;background:#000}
+.hero picture,.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero img{object-position:50% 40%;animation:develop 2.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes develop{0%{filter:brightness(3.2) contrast(.55) saturate(.2) blur(2px)}35%{filter:brightness(1.9) contrast(.75) saturate(.6) blur(.5px)}100%{filter:none}}
+.hero::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(120% 70% at 50% 0%,rgba(10,18,24,.15),rgba(10,18,24,.55) 70%),
+  linear-gradient(to bottom,rgba(10,18,24,.55),transparent 30%,transparent 55%,var(--ink));}
+.hero-copy{position:relative;z-index:2;align-self:end;text-align:center;padding-top:clamp(320px,52vh,520px);padding-bottom:clamp(56px,9vh,96px);display:grid;gap:18px;justify-items:center}
+.name{font-family:var(--f-display);font-style:italic;font-weight:400;font-size:clamp(64px,13vw,188px);line-height:.86;letter-spacing:-.02em;margin:0;
+  text-shadow:0 0 40px rgba(255,240,230,.25);animation:bloom 2.6s ease-out both}
+@keyframes bloom{0%{text-shadow:0 0 60px #fff,0 0 120px #fff;opacity:.4}100%{text-shadow:0 0 40px rgba(255,240,230,.25);opacity:1}}
+.tag{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;color:var(--bone)}
+.tag span+span::before{content:"/";margin-right:14px;opacity:.5}
+.cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border:1px solid var(--bone);text-decoration:none;background:transparent;color:var(--bone);font:inherit;cursor:pointer;transition:background .25s,color .25s}
+.btn:hover{background:var(--bone);color:var(--ink)}
+.btn.solid{background:var(--bone);color:var(--ink)}
+.btn.solid:hover{background:transparent;color:var(--bone)}
+
+/* ---------- sections ---------- */
+section{padding-block:clamp(72px,11vw,140px)}
+.eyebrow{color:var(--mist);margin:0 0 18px}
+h2{font-family:var(--f-display);font-style:italic;font-weight:400;font-size:clamp(40px,6vw,76px);line-height:1;margin:0;text-wrap:balance;letter-spacing:-.01em}
+
+/* tour list (shared) */
+.dates{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.date{display:grid;grid-template-columns:150px minmax(0,1.4fr) minmax(0,1fr) auto;gap:20px;align-items:center;padding-block:22px;border-bottom:1px solid var(--rule);transition:background .3s}
+.date:hover{background:linear-gradient(90deg,transparent,rgba(227,40,63,.08),transparent)}
+.d-when{font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.d-when small{display:block;color:var(--mist);font-weight:400;font-size:11px;letter-spacing:.2em}
+.d-venue{letter-spacing:.14em;text-transform:uppercase}
+.d-venue small{display:block;color:var(--mist);letter-spacing:.12em;font-size:11px;margin-top:2px;text-transform:none;font-family:var(--f-lyric);font-style:italic;font-size:16px}
+.d-city{letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--bone) 82%,var(--mist))}
+.tix{justify-self:end;min-width:118px;justify-content:center;padding:10px 16px;font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+.tix.out{border-color:var(--rule);color:var(--mist);pointer-events:none;text-decoration:line-through}
+.tix.low{border-color:var(--gel);color:var(--bone)}
+.tix.low:hover{background:var(--gel);color:var(--bone)}
+@media (max-width:760px){
+  .date{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"when tix" "venue tix" "city tix";gap:4px 16px}
+  .d-when{grid-area:when}.d-venue{grid-area:venue}.d-city{grid-area:city;font-size:11px}.tix{grid-area:tix;min-width:0}
+}
+.upcoming-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:34px}
+
+/* letters */
+/* mailing list */
+.photo{position:relative;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;transition:filter .9s ease,transform 1.2s ease;transform:scale(1.04);transform-origin:50% 0}
+.photo:hover img{filter:brightness(1.55) contrast(.8) saturate(.7);transform:scale(1.06)}
+.letters{background:var(--deep);border-top:1px solid var(--rule)}
+.letters .inner{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:center}
+.letters .photo{aspect-ratio:3/4}
+.letters-copy{display:grid;gap:18px;justify-items:start;min-width:0}
+.letters-copy .eyebrow{margin:0}
+.lede{font-family:var(--f-lyric);font-style:italic;font-size:24px;line-height:1.45;margin:0;color:var(--bone)}
+.form{display:flex;width:100%;max-width:480px;border:1px solid var(--bone);margin-top:10px}
+.form input{flex:1;min-width:0;background:transparent;border:0;color:var(--bone);font:inherit;padding:14px 16px;letter-spacing:.06em}
+.form input::placeholder{color:var(--mist)}
+.form input:focus{outline:none}
+.form:focus-within{box-shadow:0 0 0 3px rgba(236,229,217,.15)}
+.form .btn{border:0;border-left:1px solid var(--bone)}
+.note{min-height:1.6em;color:var(--mist);margin:0}
+@media (max-width:820px){.letters .inner{grid-template-columns:1fr}.letters .photo{aspect-ratio:4/5;max-height:70vh}}
+
+/* music: coming soon */
+.soon{position:relative;min-height:min(100vh,900px);display:grid;align-items:end;overflow:hidden;background:#000}
+.soon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;animation:develop 2.4s cubic-bezier(.2,.7,.2,1) both}
+.soon::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,18,24,.6),transparent 40%,rgba(10,18,24,.85))}
+.soon-copy{position:relative;z-index:2;text-align:center;padding-bottom:clamp(64px,12vh,120px);display:grid;gap:8px;justify-items:center}
+.soon-copy .eyebrow{margin:0;color:var(--bone);opacity:.8}
+.soon h1{font-family:var(--f-display);font-style:italic;font-weight:400;font-size:clamp(56px,10vw,140px);line-height:.9;margin:0;letter-spacing:-.02em}
+
+/* footer */
+footer{border-top:1px solid var(--rule);padding-block:48px 40px}
+footer .inner{display:grid;gap:28px;justify-items:center;text-align:center}
+footer .socials{gap:22px}
+footer .socials a{width:40px;height:40px;border:1px solid var(--rule);border-radius:50%}
+footer .socials a:hover{border-color:var(--bone)}
+footer .socials svg{width:17px;height:17px}
+footer small{color:var(--mist);letter-spacing:.14em;text-transform:uppercase;font-size:10px;line-height:2}
+footer .mark{font-size:40px}
+
+/* ---------- tour view ---------- */
+.tour-hero{position:relative;min-height:min(62vh,560px);display:grid;align-items:end;overflow:hidden;background:#000}
+.tour-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;animation:develop 2s cubic-bezier(.2,.7,.2,1) both}
+.tour-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,18,24,.5),transparent 35%,var(--ink) 98%)}
+.tour-hero .inner{position:relative;z-index:2;width:100%;padding-bottom:36px}
+.tour-hero h1{font-family:var(--f-display);font-style:italic;font-weight:400;font-size:clamp(64px,12vw,160px);line-height:.9;margin:0;letter-spacing:-.02em}
+.tour-hero p{margin:12px 0 0;color:var(--bone)}
+.tour-body{padding-top:48px}
+.view[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ig" viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.170-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.190-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.980-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol>
+  <symbol id="i-sp" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.560-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.820 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.020.419 1.56-.299.421-1.02.599-1.559.3z"/></symbol>
+  <symbol id="i-am" viewBox="0 0 24 24"><path d="M23.994 6.124a9.23 9.23 0 00-.24-2.19c-.317-1.31-1.062-2.31-2.18-3.043a5.022 5.022 0 00-1.877-.726 10.496 10.496 0 00-1.564-.15c-.04-.003-.083-.01-.124-.013H5.986c-.152.01-.303.017-.455.026-.747.043-1.49.123-2.193.4-1.336.53-2.3 1.452-2.865 2.78-.192.448-.292.925-.363 1.408-.056.392-.088.785-.1 1.18 0 .032-.007.062-.01.093v12.223c.01.14.017.283.027.424.05.815.154 1.624.497 2.373.65 1.42 1.738 2.353 3.234 2.801.42.127.856.187 1.293.228.555.053 1.11.06 1.667.06h11.03a12.5 12.5 0 001.57-.1c.822-.106 1.596-.35 2.295-.81a5.046 5.046 0 001.88-2.207c.186-.42.293-.87.37-1.324.113-.675.138-1.358.137-2.040-.002-3.8 0-7.595-.003-11.393zm-6.423 3.99v5.712c0 .417-.058.827-.244 1.206-.29.59-.76.962-1.388 1.14-.35.1-.706.157-1.07.173-.95.045-1.773-.6-1.943-1.536a1.88 1.88 0 011.038-2.022c.323-.16.67-.25 1.018-.324.378-.082.758-.153 1.134-.24.274-.063.457-.23.51-.516a.904.904 0 00.02-.193c0-1.815 0-3.63-.002-5.443a.725.725 0 00-.026-.185c-.04-.15-.15-.243-.304-.234-.16.01-.318.035-.475.066-.76.15-1.52.303-2.28.456l-2.325.47-1.374.278c-.016.003-.032.01-.048.013-.277.077-.377.203-.39.49-.002.042 0 .086 0 .13-.002 2.602 0 5.204-.003 7.805 0 .42-.047.836-.215 1.227-.278.64-.77 1.04-1.434 1.233-.35.1-.71.16-1.075.172-.96.036-1.755-.6-1.92-1.544-.14-.812.23-1.685 1.154-2.075.357-.15.73-.232 1.108-.31.287-.06.575-.116.86-.177.383-.083.583-.323.6-.714v-.15c0-2.96 0-5.922.002-8.882 0-.123.013-.25.042-.37.07-.285.273-.448.546-.518.255-.066.515-.112.774-.165.733-.15 1.466-.296 2.2-.444l2.27-.46c.67-.134 1.34-.27 2.01-.403.22-.043.442-.088.663-.106.31-.025.523.17.554.482.008.073.012.148.012.223.002 1.91.002 3.822 0 5.732z"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol>
+</svg>
+
+<template id="social-tpl">
+  <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+  <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok"><svg><use href="#i-tt"/></svg></a>
+  <a href="https://open.spotify.com/" target="_blank" rel="noopener" aria-label="Spotify"><svg><use href="#i-sp"/></svg></a>
+  <a href="https://music.apple.com/" target="_blank" rel="noopener" aria-label="Apple Music"><svg><use href="#i-am"/></svg></a>
+  <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><svg><use href="#i-yt"/></svg></a>
+</template>
+
+<header class="nav wrap" id="nav">
+  <div class="inner">
+    <a class="mark" href="#home">fiona mac</a>
+    <nav class="links caps" aria-label="Main">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#tour" data-nav="tour">Tour</a>
+      <a href="#music" data-nav="music">Music</a>
+    </nav>
+    <div class="socials" data-socials></div>
+  </div>
+</header>
+
+<!-- ================= HOME ================= -->
+<main class="view" id="view-home">
+  <div class="hero">
+    <picture>
+      <source media="(max-width:720px)" srcset="img/red-option-66.jpg">
+      <img src="img/red-option-62.jpg" alt="Fiona Mac sitting on red-lit rocks by a lake at dusk">
+    </picture>
+    <div class="hero-copy wrap">
+      <h1 class="name">fiona mac</h1>
+      <div class="cta caps">
+        <a class="btn solid" href="#">Pre-save</a>
+        <a class="btn" href="#">Text me</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap" aria-labelledby="up-h">
+    <div class="inner">
+      <div class="upcoming-head">
+        <div><p class="eyebrow caps">Live</p><h2 id="up-h">Next shows</h2></div>
+        <a class="btn caps" href="#tour">All dates</a>
+      </div>
+      <ul class="dates" data-dates="3"></ul>
+    </div>
+  </section>
+
+  <section class="letters wrap" id="signup-sec" aria-labelledby="l-h">
+    <div class="inner">
+      <div class="photo"><img src="img/option-100.jpg" alt="Fiona standing on lakeshore rocks under a storm-blue sky" loading="lazy"></div>
+      <div class="letters-copy">
+        <p class="eyebrow caps">Mailing list</p>
+        <h2 id="l-h">I'd like to keep in touch…</h2>
+        <form class="form" id="signup" novalidate>
+          <label for="email" class="caps" style="position:absolute;left:-9999px">Email address</label>
+          <input id="email" name="email" type="email" placeholder="your@email.com" autocomplete="email" required>
+          <button class="btn solid caps" type="submit">Sign up</button>
+        </form>
+        <p class="note caps" id="signup-note" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= TOUR ================= -->
+<main class="view" id="view-tour" hidden>
+  <div class="tour-hero">
+    <img src="img/option-98.jpg" alt="Fiona walking along lakeshore rocks under heavy cloud">
+    <div class="inner wrap">
+      <h1>tour</h1>
+    </div>
+  </div>
+  <section class="tour-body wrap">
+    <div class="inner">
+      <ul class="dates" data-dates="all"></ul>
+    </div>
+  </section>
+</main>
+
+<!-- ================= MUSIC ================= -->
+<main class="view" id="view-music" hidden>
+  <div class="soon">
+    <img src="img/red-option-90.jpg" alt="Fiona sitting alone on red-lit ground at night">
+    <div class="soon-copy wrap">
+      <p class="eyebrow caps">Music</p>
+      <h1>coming soon</h1>
+    </div>
+  </div>
+</main>
+
+<footer class="wrap">
+  <div class="inner">
+    <a class="mark" href="#home">fiona mac</a>
+    <div class="socials" data-socials></div>
+    <small>© 2026 Fiona Mac · Photography Robbie Serrano</small>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Placeholder dates for review: swap for real routing once confirmed.
+  const SHOWS=[
+    {d:"2027-03-04",venue:"The Burdock",note:"Album release show",city:"Toronto, ON",r:"ON",s:"low"},
+    {d:"2027-03-06",venue:"Bar Robo",city:"Ottawa, ON",r:"ON"},
+    {d:"2027-03-07",venue:"The Black Sheep Inn",city:"Wakefield, QC",r:"CA"},
+    {d:"2027-03-09",venue:"Casa del Popolo",city:"Montréal, QC",r:"CA"},
+    {d:"2027-03-12",venue:"The Mansion",city:"Kingston, ON",r:"ON",s:"out"},
+    {d:"2027-03-14",venue:"Huntsville Town Hall",note:"Solo acoustic",city:"Huntsville, ON",r:"ON"},
+    {d:"2027-03-19",venue:"The Ottobar Upstairs",city:"Baltimore, MD",r:"US"},
+    {d:"2027-03-20",venue:"Mercury Lounge",city:"New York, NY",r:"US",s:"low"},
+    {d:"2027-03-22",venue:"Great Scott",city:"Boston, MA",r:"US"},
+    {d:"2027-03-26",venue:"The Biltmore Cabaret",city:"Vancouver, BC",r:"CA"},
+    {d:"2027-03-28",venue:"Lodge Room",city:"Los Angeles, CA",r:"US"}
+  ];
+  const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const W=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  function row(s){
+    const [y,m,d]=s.d.split("-").map(Number), dt=new Date(Date.UTC(y,m-1,d));
+    const btn = s.s==="out" ? '<span class="btn tix out">Sold out</span>'
+      : `<a class="btn tix${s.s==="low"?" low":""}" href="#" aria-label="Tickets for ${s.city}">${s.s==="low"?"Few left":"Tickets"}</a>`;
+    return `<li class="date" data-r="${s.r}"><div class="d-when">${M[m-1]} ${d}, ${y}<small>${W[dt.getUTCDay()]}</small></div>
+      <div class="d-venue">${s.venue}${s.note?`<small>${s.note}</small>`:""}</div><div class="d-city">${s.city}</div>${btn}</li>`;
+  }
+  document.querySelectorAll("[data-dates]").forEach(ul=>{
+    const n=ul.dataset.dates; ul.innerHTML=(n==="all"?SHOWS:SHOWS.slice(0,+n)).map(row).join("");
+  });
+  const tpl=document.getElementById("social-tpl");
+  document.querySelectorAll("[data-socials]").forEach(el=>el.appendChild(tpl.content.cloneNode(true)));
+
+  // routing
+  const views={home:document.getElementById("view-home"),tour:document.getElementById("view-tour"),music:document.getElementById("view-music")};
+  function route(){
+    const h=location.hash.slice(1), v=views[h]?h:"home";
+    Object.entries(views).forEach(([k,el])=>el.hidden=k!==v);
+    document.querySelectorAll("[data-nav]").forEach(a=>{ if(a.dataset.nav===v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+    window.scrollTo(0,0);
+    // replay the "develop" animation on view change
+    document.querySelectorAll(".view:not([hidden]) .hero img,.view:not([hidden]) .tour-hero img,.view:not([hidden]) .soon img").forEach(i=>{i.style.animation="none";void i.offsetWidth;i.style.animation="";});
+  }
+  window.addEventListener("hashchange",route); route();
+
+  // nav background after scrolling past top
+  const nav=document.getElementById("nav");
+  const onScroll=()=>nav.classList.toggle("solid",scrollY>60);
+  addEventListener("scroll",onScroll,{passive:true}); onScroll();
+
+  // signup (mockup: no backend)
+  document.getElementById("signup").addEventListener("submit",e=>{
+    e.preventDefault();
+    const i=document.getElementById("email"), n=document.getElementById("signup-note");
+    if(!/^\S+@\S+\.\S+$/.test(i.value.trim())){n.textContent="Enter an email address like name@example.com";i.focus();return;}
+    n.textContent="You're on the list. First letter soon."; i.value="";
+  });
+})();
+</script>
+
+</html>
