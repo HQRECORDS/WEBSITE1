@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#31261d">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=40">
+<link rel="stylesheet" href="style.css?v=42">
 </head>
 <body class="home">
 <header class="site-header">
@@ -28,8 +28,8 @@
 /* line John's nose up with the scroll arrow (centre of the screen) at any size */
 (function(){var img=document.querySelector('.hero-photo'),hero=img.parentNode,NOSE=0.53,R=1.5;
 function place(){var W=hero.clientWidth,H=hero.clientHeight;
-  var Wi=Math.max(W*1.075,H*R),Hi=Wi/R,x=W/2-NOSE*Wi,yp=W>=700?0:0.4;
-  img.style.cssText='object-fit:fill;inset:auto;left:'+x.toFixed(1)+'px;top:'+((H-Hi)*yp).toFixed(1)+'px;width:'+Wi.toFixed(1)+'px;height:'+Hi.toFixed(1)+'px;max-width:none';}
+  var Wi=Math.max(W*1.075,H*R),Hi=Wi/R,x=W/2-NOSE*Wi,EYES=0.47,y=Math.min(0,Math.max(H-Hi,H*0.40-EYES*Hi));
+  img.style.cssText='object-fit:fill;inset:auto;left:'+x.toFixed(1)+'px;top:'+y.toFixed(1)+'px;width:'+Wi.toFixed(1)+'px;height:'+Hi.toFixed(1)+'px;max-width:none';}
 place();addEventListener('resize',place);})();
 </script>
 <section id="dates" class="scene">
@@ -56,6 +56,7 @@ var f=function(){h.classList.toggle('solid',window.scrollY>80)};f();window.addEv
 })();
 </script>
 <script src="https://widget.seated.com/app.js"></script>
+
 
 </body>
 </html>

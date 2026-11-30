@@ -297,3 +297,20 @@ body.home.menu-open .site-header .nav a,body.home.menu-open .site-header .menu-b
 html,body{cursor:url("img/cursor-sketch.png") 17 14,auto;cursor:-webkit-image-set(url("img/cursor-sketch.png") 1x,url("img/cursor-sketch@2x.png") 2x) 17 14,auto;cursor:image-set(url("img/cursor-sketch.png") 1x,url("img/cursor-sketch@2x.png") 2x) 17 14,auto}
 a,button,.tilt,.seated-event-link,label,summary{cursor:url("img/cursor-sketch-hover.png") 23 15,pointer;cursor:-webkit-image-set(url("img/cursor-sketch-hover.png") 1x,url("img/cursor-sketch-hover@2x.png") 2x) 23 15,pointer;cursor:image-set(url("img/cursor-sketch-hover.png") 1x,url("img/cursor-sketch-hover@2x.png") 2x) 23 15,pointer}
 .dates .seated-event-link{cursor:image-set(url("img/cursor-sketch-hover.png") 1x,url("img/cursor-sketch-hover@2x.png") 2x) 23 15,pointer!important}
+
+/* ---------- short laptop windows (e.g. a MacBook Air with the browser not full-screen) ---------- */
+.title-logo{width:auto;max-width:min(620px,84vw);max-height:56svh}
+@media (max-height:820px) and (min-width:641px){
+  .title-scene,.title-scene.short{min-height:100svh;padding-top:clamp(84px,14svh,120px);padding-bottom:clamp(48px,9svh,80px)}
+  .title-lockup{gap:clamp(10px,2.4svh,22px)}
+  .album-mark{width:auto;max-width:min(380px,62vw);max-height:38svh}
+  .platforms{margin-top:clamp(4px,1.5svh,16px)}
+  .platform svg{width:26px;height:26px}
+  .platform{gap:9px}
+  .title-logo{max-height:50svh}
+}
+
+/* Laylo sign-up embed (contact + sign up) */
+.laylo-embed{width:min(440px,86vw)}
+.laylo-embed iframe{display:block;border:0;min-height:120px}
+.contact .laylo-embed{width:100%}
