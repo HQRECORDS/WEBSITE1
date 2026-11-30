@@ -140,10 +140,11 @@ footer small{color:var(--mist);letter-spacing:.14em;text-transform:uppercase;fon
 footer .mark{font-size:40px}
 
 /* ---------- tour view ---------- */
-.tour-hero{position:relative;min-height:min(62vh,560px);display:grid;align-items:end;overflow:hidden;background:#000}
-.tour-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;animation:develop 2s cubic-bezier(.2,.7,.2,1) both}
+/* height follows width (photo is 4:3) so wide screens show her whole figure, not a sliver of skirt */
+.tour-hero{position:relative;height:max(420px,50vw);display:grid;align-items:end;overflow:hidden;background:#000}
+.tour-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 51%;animation:develop 2s cubic-bezier(.2,.7,.2,1) both}
 .tour-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,18,24,.5),transparent 35%,var(--ink) 98%)}
-.tour-hero .inner{position:relative;z-index:2;width:100%;padding-bottom:36px}
+.tour-hero .inner{position:relative;z-index:2;width:100%;padding-bottom:36px;text-align:right}
 .tour-hero h1{font-family:var(--f-display);font-style:italic;font-weight:400;font-size:clamp(64px,12vw,160px);line-height:.9;margin:0;letter-spacing:-.02em}
 .tour-hero p{margin:12px 0 0;color:var(--bone)}
 .tour-body{padding-top:48px}
