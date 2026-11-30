@@ -19,6 +19,7 @@
   --night: #000;            /* body ground behind the footage */
   /* VHS strength: 1 = the original heavy look, 0 = off. Every tape effect (CSS and canvas) scales from this one number. */
   --vhs: .2;
+  --bg: .75;   /* overall strength of the moving background (clouds, light, tape band) */
   --fringe-r: rgb(255 46 92 / calc(.55 * var(--vhs)));
   --fringe-c: rgb(46 210 255 / calc(.55 * var(--vhs)));
   --font-osd: "Syne Mono", ui-monospace, "SF Mono", Menlo, monospace;     /* menu + contact */
@@ -39,19 +40,19 @@ a:focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; }
 
 /* ---------- footage + tape artefacts ---------- */
 .layer { position: fixed; inset: 0; pointer-events: none; }
-#footage { width: 100%; height: 100%; display: block; filter: blur(calc(.6px * var(--vhs))) contrast(calc(1 + .08 * var(--vhs))); }
-#grain { width: 100%; height: 100%; display: block; opacity: calc(.12 * var(--vhs)); mix-blend-mode: overlay; transition: opacity .12s; }
+#footage { width: 100%; height: 100%; display: block; opacity: var(--bg); filter: blur(calc(.6px * var(--vhs))) contrast(calc(1 + .08 * var(--vhs))); }
+#grain { width: 100%; height: 100%; display: block; opacity: calc(.12 * var(--vhs) * var(--bg)); mix-blend-mode: overlay; transition: opacity .12s; }
 .tint { background: radial-gradient(ellipse 55% 40% at 50% 46%, rgba(0, 0, 0, .28), transparent 70%); }
 .scan { opacity: var(--vhs); background: repeating-linear-gradient(to bottom, rgba(0,0,0,.22) 0 1px, transparent 1px 3px); }
 .vignette { opacity: var(--vhs); background: radial-gradient(ellipse 85% 80% at 50% 50%, transparent 55%, rgba(0,0,0,.6) 100%); }
 #band {
-  opacity: var(--vhs);
+  opacity: calc(var(--vhs) * var(--bg));
   height: 7vh; top: 0; bottom: auto; transform: translateY(-20vh);
   background: linear-gradient(to bottom, transparent, rgba(255,255,255,.05) 35%, rgba(255,255,255,.16) 52%, rgba(255,255,255,.04) 60%, transparent);
   backdrop-filter: blur(1.5px) brightness(1.3);
   -webkit-backdrop-filter: blur(1.5px) brightness(1.3);
 }
-body.zap #grain { opacity: calc(.4 * var(--vhs)); mix-blend-mode: normal; }
+body.zap #grain { opacity: calc(.4 * var(--vhs) * var(--bg)); mix-blend-mode: normal; }
 body.zap #footage { filter: blur(calc(1.2px * var(--vhs))) contrast(calc(1 + .2 * var(--vhs))) brightness(calc(1 + .4 * var(--vhs))); }
 
 /* ---------- OSD type ---------- */
@@ -307,8 +308,8 @@ main { position: relative; display: grid; place-items: center; min-height: 0; }
     ctx.putImageData(img, 0, 0);
     return c;
   }
-  const far = clouds(512, 256, 7, 4, 0.47, 0.22);
-  const near = clouds(512, 256, 42, 3, 0.52, 0.18);
+  const far = strip(clouds(512, 256, 7, 4, 0.47, 0.22));
+  const near = strip(clouds(512, 256, 42, 3, 0.52, 0.18));
 
   const D = $('#footage'), dctx = D.getContext('2d');
   const R = document.createElement('canvas'), rctx = R.getContext('2d');
@@ -324,11 +325,19 @@ main { position: relative; display: grid; place-items: center; min-height: 0; }
   }
   size(); addEventListener('resize', size);
 
-  function tile(ctx, tex, h, y, xoff, alpha) {
-    const w = tex.width * (h / tex.height);
-    let x = -((xoff % w) + w) % w;
+  // Draw a horizontally repeating texture as ONE continuous slice of a pre-joined strip.
+  // (Drawing separate copies side by side left a faint vertical seam where they met.)
+  function strip(tex) {
+    const s = document.createElement('canvas'); s.width = tex.width * 3; s.height = tex.height;
+    const c = s.getContext('2d');
+    for (let i = 0; i < 3; i++) c.drawImage(tex, i * tex.width, 0);
+    return { s, tw: tex.width, th: tex.height };
+  }
+  function tile(ctx, st, h, y, xoff, alpha) {
+    const k = st.th / h;                       // source px per screen px
+    const sx = (((xoff * k) % st.tw) + st.tw) % st.tw;
     ctx.globalAlpha = alpha;
-    for (; x < W0; x += w) ctx.drawImage(tex, x, y, w, h);
+    ctx.drawImage(st.s, sx, 0, W0 * k, st.th, 0, y, W0, h);
     ctx.globalAlpha = 1;
   }
 
