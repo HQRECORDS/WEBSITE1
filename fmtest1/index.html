@@ -101,13 +101,38 @@ h2{font-family:var(--f-display);font-style:italic;font-weight:400;font-size:clam
   .date{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"when tix" "venue tix" "city tix";gap:4px 16px}
   .d-when{grid-area:when}.d-venue{grid-area:venue}.d-city{grid-area:city;font-size:11px}.tix{grid-area:tix;min-width:0}
 }
+.no-dates{padding-block:36px;border-bottom:1px solid var(--rule);font-family:var(--f-lyric);font-style:italic;font-size:22px;color:var(--mist)}
+/* Seated widget, restyled to match the .date rows above */
+#seated-55fdf2c0{color:var(--bone)}
+#seated-55fdf2c0 .seated-events-table{border-top:1px solid var(--rule)}
+#seated-55fdf2c0 .seated-event-row{align-items:center;gap:20px;padding:22px 0;border-bottom:1px solid var(--rule);cursor:default}
+#seated-55fdf2c0 .seated-event-row:hover{background:linear-gradient(90deg,transparent,rgba(227,40,63,.08),transparent)}
+#seated-55fdf2c0 .seated-event-row.seated-event-row-highlighted{padding-bottom:22px;margin-bottom:0;border-bottom:1px solid var(--rule)}
+#seated-55fdf2c0 .seated-event-description-cells{flex:1;display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 20px;align-items:center}
+#seated-55fdf2c0 .seated-event-date-cell{font-weight:500;letter-spacing:.14em;font-variant-numeric:tabular-nums;grid-row:span 2}
+#seated-55fdf2c0 .seated-event-venue-cell{gap:20px}
+#seated-55fdf2c0 .seated-event-venue-name{letter-spacing:.14em;text-transform:uppercase}
+#seated-55fdf2c0 .seated-event-venue-location{letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--bone) 82%,var(--mist))}
+#seated-55fdf2c0 .seated-event-details-cell{grid-column:2;opacity:1;color:var(--mist);font-family:var(--f-lyric);font-style:italic;font-size:16px}
+#seated-55fdf2c0 :is(.seated-event-link,.seated-event-link1,.seated-event-link2,.seated-event-link3,.seated-follow-link),
+#seated-55fdf2c0 :is(.seated-event-link,.seated-event-link1,.seated-event-link2,.seated-event-link3,.seated-follow-link):visited{min-width:118px;margin:4px 0 4px 9px;padding:10px 16px;border:1px solid var(--bone);border-radius:0;background:transparent;color:var(--bone);font:inherit;font-size:11px;letter-spacing:.22em;transition:background .25s,color .25s}
+#seated-55fdf2c0 :is(.seated-event-link,.seated-event-link1,.seated-event-link2,.seated-event-link3,.seated-follow-link):hover{border:1px solid var(--bone);border-radius:0;background:var(--bone);color:var(--ink);padding:10px 16px;font-size:11px}
+#seated-55fdf2c0 .seated-follow-text{font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--mist)}
+#seated-55fdf2c0 .seated-no-events{margin:0;padding-block:36px;border-bottom:1px solid var(--rule);font-family:var(--f-lyric);font-style:italic;font-size:22px;color:var(--mist)}
+#seated-55fdf2c0 .seated-events-table>div:last-of-type{color:var(--mist);font-size:11px!important;letter-spacing:.14em;margin:14px 0 0!important;opacity:.7}
+@media (max-width:760px){
+  #seated-55fdf2c0 .seated-event-description-cells{grid-template-columns:1fr;text-align:left}
+  #seated-55fdf2c0 .seated-event-date-cell{grid-row:auto}
+  #seated-55fdf2c0 .seated-event-details-cell{grid-column:1}
+  #seated-55fdf2c0 .seated-event-venue-cell{align-items:flex-start;gap:2px}
+  #seated-55fdf2c0 :is(.seated-event-link,.seated-event-link1,.seated-event-link2,.seated-event-link3){margin-left:0}
+}
 .upcoming-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:34px}
 
 /* letters */
 /* mailing list */
 .photo{position:relative;overflow:hidden}
 .photo img{width:100%;height:100%;object-fit:cover;transition:filter .9s ease,transform 1.2s ease;transform:scale(1.04);transform-origin:50% 0}
-.photo:hover img{filter:brightness(1.55) contrast(.8) saturate(.7);transform:scale(1.06)}
 .letters{background:var(--deep);border-top:1px solid var(--rule)}
 .letters .inner{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:center}
 .letters .photo{aspect-ratio:3/4}
@@ -235,7 +260,9 @@ footer .mark{font-size:40px}
   </div>
   <section class="tour-body wrap">
     <div class="inner">
-      <ul class="dates" data-dates="all"></ul>
+      <!-- Seated tour widget (dates managed in Seated) -->
+      <div id="seated-55fdf2c0" data-artist-id="2adad4cb-f5f4-4db6-9503-0752b6bf2d72" data-css-version="4"></div>
+      <script src="https://widget.seated.com/app.js"></script>
     </div>
   </section>
 </main>
@@ -261,20 +288,9 @@ footer .mark{font-size:40px}
 
 <script>
 (function(){
-  // Placeholder dates for review: swap for real routing once confirmed.
-  const SHOWS=[
-    {d:"2027-03-04",venue:"The Burdock",note:"Album release show",city:"Toronto, ON",r:"ON",s:"low"},
-    {d:"2027-03-06",venue:"Bar Robo",city:"Ottawa, ON",r:"ON"},
-    {d:"2027-03-07",venue:"The Black Sheep Inn",city:"Wakefield, QC",r:"CA"},
-    {d:"2027-03-09",venue:"Casa del Popolo",city:"Montréal, QC",r:"CA"},
-    {d:"2027-03-12",venue:"The Mansion",city:"Kingston, ON",r:"ON",s:"out"},
-    {d:"2027-03-14",venue:"Huntsville Town Hall",note:"Solo acoustic",city:"Huntsville, ON",r:"ON"},
-    {d:"2027-03-19",venue:"The Ottobar Upstairs",city:"Baltimore, MD",r:"US"},
-    {d:"2027-03-20",venue:"Mercury Lounge",city:"New York, NY",r:"US",s:"low"},
-    {d:"2027-03-22",venue:"Great Scott",city:"Boston, MA",r:"US"},
-    {d:"2027-03-26",venue:"The Biltmore Cabaret",city:"Vancouver, BC",r:"CA"},
-    {d:"2027-03-28",venue:"Lodge Room",city:"Los Angeles, CA",r:"US"}
-  ];
+  // Tour page uses the Seated widget. SHOWS only feeds the home "Next shows" strip; empty = that strip hides.
+  // Row format: {d:"2027-03-04",venue:"The Burdock",note:"Album release show",city:"Toronto, ON",r:"ON",s:"low"|"out"}
+  const SHOWS=[];
   const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const W=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
   function row(s){
@@ -285,7 +301,9 @@ footer .mark{font-size:40px}
       <div class="d-venue">${s.venue}${s.note?`<small>${s.note}</small>`:""}</div><div class="d-city">${s.city}</div>${btn}</li>`;
   }
   document.querySelectorAll("[data-dates]").forEach(ul=>{
-    const n=ul.dataset.dates; ul.innerHTML=(n==="all"?SHOWS:SHOWS.slice(0,+n)).map(row).join("");
+    const n=ul.dataset.dates;
+    if(!SHOWS.length){ if(n==="all") ul.innerHTML='<li class="no-dates">No upcoming shows.</li>'; else ul.closest("section").hidden=true; return; }
+    ul.innerHTML=(n==="all"?SHOWS:SHOWS.slice(0,+n)).map(row).join("");
   });
   const tpl=document.getElementById("social-tpl");
   document.querySelectorAll("[data-socials]").forEach(el=>el.appendChild(tpl.content.cloneNode(true)));
