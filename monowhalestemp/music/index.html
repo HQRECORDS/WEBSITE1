@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap">
-<link rel="stylesheet" href="../css/site.css?v=fe5a4084">
+<link rel="stylesheet" href="../css/site.css?v=767962ad">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -161,30 +161,46 @@
   </div>
 </footer>
 <script>
+function closeMenus(except) {
+  document.querySelectorAll('.rel.open').forEach(function (r) {
+    if (r !== except) { r.classList.remove('open'); r.firstElementChild.setAttribute('aria-expanded', 'false'); }
+  });
+}
 document.addEventListener('click', function (ev) {
   /* Release covers: tap to open the listen menu, tap elsewhere to close. */
   var c = ev.target.closest('.rel-cover');
-  document.querySelectorAll('.rel.open').forEach(function (r) {
-    if (!c || r !== c.parentNode) { r.classList.remove('open'); r.firstElementChild.setAttribute('aria-expanded', 'false'); }
-  });
+  closeMenus(c && c.parentNode);
   if (c) {
     var open = c.parentNode.classList.toggle('open');
     c.setAttribute('aria-expanded', open);
     return;
   }
-  /* Swap a video thumbnail for the YouTube player on click. */
+  /* Video thumbnails: swap in the YouTube player. Only one plays at a time:
+     starting another puts the previous one back to its thumbnail. */
   var b = ev.target.closest('button.yt');
   if (!b) return;
+  document.querySelectorAll('.yt-player').forEach(function (old) { old.replaceWith(old._thumb); });
   var f = document.createElement('iframe');
   f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.id + '?autoplay=1&rel=0';
-  f.title = b.getAttribute('aria-label');
+  f.title = b.getAttribute('aria-label').replace(/^Play /, '');
   f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-  f.allowFullscreen = true;
   /* Replace the whole button: a player inside a <button> never gets clicks. */
   var box = document.createElement('div');
   box.className = 'yt-player';
+  box._thumb = b;
   box.appendChild(f);
   b.replaceWith(box);
+});
+/* Keyboard: Escape closes a listen menu; so does tabbing out of it. */
+document.addEventListener('keydown', function (ev) {
+  if (ev.key !== 'Escape') return;
+  var r = document.querySelector('.rel.open') || (document.activeElement && document.activeElement.closest('.rel'));
+  closeMenus();
+  if (r) r.firstElementChild.focus();
+});
+document.addEventListener('focusout', function (ev) {
+  var r = ev.target.closest && ev.target.closest('.rel.open');
+  if (r && !(ev.relatedTarget && r.contains(ev.relatedTarget))) closeMenus();
 });
 </script>
 </body>
