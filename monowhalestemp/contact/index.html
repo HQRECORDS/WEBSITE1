@@ -77,8 +77,18 @@
   </div>
 </footer>
 <script>
-/* Swap a video thumbnail for the YouTube player on click. */
 document.addEventListener('click', function (ev) {
+  /* Release covers: tap to open the listen menu, tap elsewhere to close. */
+  var c = ev.target.closest('.rel-cover');
+  document.querySelectorAll('.rel.open').forEach(function (r) {
+    if (!c || r !== c.parentNode) { r.classList.remove('open'); r.firstElementChild.setAttribute('aria-expanded', 'false'); }
+  });
+  if (c) {
+    var open = c.parentNode.classList.toggle('open');
+    c.setAttribute('aria-expanded', open);
+    return;
+  }
+  /* Swap a video thumbnail for the YouTube player on click. */
   var b = ev.target.closest('button.yt');
   if (!b) return;
   var f = document.createElement('iframe');

@@ -60,11 +60,23 @@ a{color:inherit}
 .platforms svg{width:16px;height:16px;fill:currentColor}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 .grid.covers{max-width:860px;margin:0 auto}
-.rel{text-decoration:none;display:block}
-.rel img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .25s,box-shadow .25s}
-.rel:hover img{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.rel{position:relative}
+.rel-cover{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;position:relative}
+.rel-cover img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .25s,box-shadow .25s,filter .25s}
+.rel-menu{position:absolute;left:0;right:0;top:0;aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;
+  background:rgba(18,18,18,.78);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.rel-menu a{display:flex;align-items:center;justify-content:center;gap:9px;width:min(76%,190px);padding:9px 12px;border:1px solid rgba(244,241,234,.55);
+  text-decoration:none;font-size:14px;letter-spacing:.06em;background:rgba(18,18,18,.4);transition:background .15s,color .15s,border-color .15s}
+.rel-menu a:hover,.rel-menu a:focus-visible{background:var(--hot);border-color:var(--hot);color:#fff}
+.rel-menu svg{width:16px;height:16px;fill:currentColor;flex:none}
 .rel span{display:block;margin-top:10px;text-align:center;font-size:14px;letter-spacing:.08em}
-.rel:hover span{color:var(--hot)}
+.rel.open .rel-menu,.rel:focus-within .rel-menu{opacity:1;visibility:visible}
+.rel.open span,.rel:focus-within span{color:var(--hot)}
+@media (hover:hover){
+  .rel:hover .rel-menu{opacity:1;visibility:visible}
+  .rel:hover span{color:var(--hot)}
+}
+@media (max-width:720px){.rel-menu{gap:7px}.rel-menu a{width:86%;padding:7px 8px;font-size:12px}}
 
 /* videos: thumbnail first, YouTube player only after a click */
 .yt{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;background:#000 center/cover no-repeat;cursor:pointer;color:#fff}
