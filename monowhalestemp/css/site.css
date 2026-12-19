@@ -93,7 +93,9 @@ a{color:inherit}
 .contacts{display:grid;grid-template-columns:repeat(2,minmax(0,320px));justify-content:center;gap:64px;text-align:center}
 .contacts h2{color:var(--hot);font-weight:400;font-size:24px;margin:0 0 14px}
 .contacts p{margin:0 0 8px}
-.contacts .btn{margin-top:14px}
+.contacts .mail{font-size:17px;user-select:all;overflow-wrap:anywhere}
+.contacts .mail a{text-decoration-color:var(--hot);text-underline-offset:4px}
+.contacts .mail a:hover{color:var(--hot)}
 
 /* ---------- footer ---------- */
 .site-foot{background:var(--ink);padding:40px 0}
