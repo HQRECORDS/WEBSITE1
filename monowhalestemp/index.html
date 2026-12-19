@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=fe5a4084">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -90,8 +90,11 @@ document.addEventListener('click', function (ev) {
   f.title = b.getAttribute('aria-label');
   f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
   f.allowFullscreen = true;
-  b.replaceChildren(f);
-  b.disabled = true;
+  /* Replace the whole button: a player inside a <button> never gets clicks. */
+  var box = document.createElement('div');
+  box.className = 'yt-player';
+  box.appendChild(f);
+  b.replaceWith(box);
 });
 </script>
 </body>
