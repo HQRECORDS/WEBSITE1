@@ -164,7 +164,7 @@ h2{font-family:var(--f-display);font-style:italic;font-weight:300;font-size:clam
 .soon::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,18,24,.55),transparent 40%,rgba(10,18,24,.8))}
 .soon-copy{position:relative;z-index:2;text-align:center;padding-bottom:clamp(72px,13vh,130px);display:grid;gap:22px;justify-items:center}
 .soon-copy .eyebrow{margin:0;color:var(--bone);opacity:.75}
-.soon h1{font-size:clamp(26px,4vw,54px)}
+.soon h1{font-size:clamp(26px,4vw,54px);animation:arrive var(--develop-time) cubic-bezier(.2,.7,.2,1) both}
 
 /* footer */
 footer{border-top:1px solid var(--rule);padding-block:72px 52px}
@@ -182,7 +182,7 @@ footer .mark{font-size:22px}
 .tour-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 51%;animation:develop var(--develop-time) var(--develop-ease) both}
 .tour-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,18,24,.5),transparent 35%,var(--ink) 98%)}
 .tour-hero .inner{position:relative;z-index:2;width:100%;padding-bottom:56px;text-align:center}
-.tour-hero h1{font-size:clamp(26px,4vw,54px)}
+.tour-hero h1{font-size:clamp(26px,4vw,54px);animation:arrive var(--develop-time) cubic-bezier(.2,.7,.2,1) both}
 .tour-body{padding-top:56px}
 .view[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -327,7 +327,7 @@ footer .mark{font-size:22px}
     document.querySelectorAll("[data-nav]").forEach(a=>{ if(a.dataset.nav===v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
     window.scrollTo(0,0);
     // replay the "develop" animation on view change
-    document.querySelectorAll(".view:not([hidden]) .hero img,.view:not([hidden]) .tour-hero img,.view:not([hidden]) .soon img").forEach(i=>{i.style.animation="none";void i.offsetWidth;i.style.animation="";});
+    document.querySelectorAll(".view:not([hidden]) .hero img,.view:not([hidden]) .tour-hero img,.view:not([hidden]) .soon img,.view:not([hidden]) .spaced").forEach(i=>{i.style.animation="none";void i.offsetWidth;i.style.animation="";});
   }
   window.addEventListener("hashchange",route); route();
 
