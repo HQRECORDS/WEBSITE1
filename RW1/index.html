@@ -4,6 +4,8 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Ryan Worsley</title>
 <meta name="description" content="Ryan Worsley, record producer, engineer and mixer.">
+<meta property="og:title" content="Ryan Worsley"><meta property="og:description" content="Record producer, engineer and mixer.">
+<meta property="og:image" content="https://hqrecords.io/RW1/img/share.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0e0909">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,800;1,400&display=swap" rel="stylesheet">
 <style>
@@ -20,19 +22,24 @@ h1 span{display:block}
 nav{position:absolute;z-index:2;top:26px;left:4vw;right:4vw;display:flex;gap:28px;font-weight:500}
 nav a{text-decoration:none}nav a:hover,.foot a:hover{color:#ff4a3d}
 section{padding:clamp(72px,11vw,170px) 4vw 0}
-.bio{display:grid;grid-template-columns:5fr 6fr;gap:6vw}
-.lead{font-size:clamp(27px,3.1vw,48px);line-height:1.14;font-weight:800;letter-spacing:-.025em;text-wrap:balance}
-.bio p+p{margin-top:1.2em}.copy{max-width:62ch}
+.bio{display:grid;grid-template-columns:5fr 6fr;gap:clamp(40px,5vw,80px) 6vw;align-items:end}
+.bio .lead{grid-column:1/-1;max-width:20em}.bio img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.lead{font-size:clamp(30px,5vw,80px);line-height:1.06;word-spacing:.06em;font-weight:800;letter-spacing:-.025em;text-wrap:balance}
+.copy p+p{margin-top:1.2em}.copy{max-width:62ch}
 h2{font-size:clamp(76px,9vw,150px);margin-bottom:.38em}
 .work{display:grid;grid-template-columns:6fr 5fr;gap:6vw;align-items:start}
-.work h2{grid-column:1/-1;margin-bottom:0}
+.work h2{grid-column:1/-1;margin-bottom:0}.work iframe{position:sticky;top:32px}
 .list a{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:11px 0;text-decoration:none;border-bottom:1px solid #3a2523}
 .list b{font-weight:800;font-size:clamp(21px,2.1vw,31px);letter-spacing:-.025em;line-height:1.15}
 .list span{color:#b9a79b;text-align:right}
 .list a:hover b,.list a:hover span{color:#ff4a3d}
-.foot{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;padding:clamp(80px,10vw,150px) 4vw 40px}
+.foot{position:relative;margin-top:clamp(80px,11vw,170px);min-height:min(92svh,900px);display:flex;flex-direction:column;justify-content:flex-end;padding:0 4vw 36px;overflow:hidden}
+.foot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.foot:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,#0e0909,rgba(14,9,9,0) 34%),linear-gradient(to top,#0e0909 4%,rgba(14,9,9,.5) 45%,rgba(14,9,9,0) 75%)}
+.foot>:not(img){position:relative;z-index:2}.foot h2{margin-bottom:.22em}
+.foot div{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;font-size:19px;font-weight:500}
 a:focus-visible{outline:2px solid #ff4a3d;outline-offset:4px}
-@media(max-width:800px){.bio,.work{grid-template-columns:1fr;gap:36px}header img{object-position:50% 20%}h1{font-size:23vw;left:5vw}section,.foot{padding-left:5vw;padding-right:5vw}nav{left:5vw}}
+@media(max-width:800px){.bio,.work{grid-template-columns:1fr;gap:36px}.work iframe{position:static}.foot{min-height:78svh}header img{object-position:50% 20%}h1{font-size:23vw;left:5vw}section,.foot{padding-left:5vw;padding-right:5vw}nav{left:5vw}}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style></head>
@@ -49,10 +56,10 @@ a:focus-visible{outline:2px solid #ff4a3d;outline-offset:4px}
 <h1 class="rough"><span>Ryan</span><span>Worsley</span></h1>
 </header>
 <main>
-<section class="bio" id="bio"><p class="lead">For over two decades, Ryan Worsley has been honing his craft with precision, creativity, and relentless dedication.</p><div class="copy"><p>Recognized as one of Canada’s leading producers and engineers, Ryan was nominated for Recording Engineer of the Year at the 2020 JUNO Awards and has received three Western Canadian Music Awards, one for Engineer of the Year in 2015, and two for Producer of the Year in 2019 and 2022.</p><p>His long-standing collaboration with JUNO Award-winners Dear Rouge (Universal Music Canada) includes producing, co-writing, and mixing their albums <i>Black To Gold</i> (2015), <i>PHASES</i> (2018), and <i>Spirit</i> (2022), achieving five Top 10 singles on the Canadian Alternative Chart including a #1 hit with <i>Fake Fame</i> (2022). Ryan also produced, co-wrote, and mixed MONOWHALES’ breakout album <i>Daytona Bleach</i>, which delivered three Top 5 singles on Canadian rock radio and earned the band the JUNO Award for Breakthrough Group of the Year (2022).</p><p>Beyond these projects, he has worked with artists including Willow, Said The Whale (Arts &amp; Crafts), Hotel Mira (Light Organ), Mathew V (604 Records), The Royal Foundry, and Shaun Frank. His work is defined by an ear for detail, a deep respect for artistry, and an ability to elevate each project into something timeless and sonically compelling.</p></div></section>
-<section class="work" id="work"><h2 class="rough">Work</h2>
+<section class="bio" id="bio"><p class="lead">For over two decades, Ryan Worsley has been honing his craft with precision, creativity, and relentless dedication.</p><img src="img/bio.jpg" alt="Ryan Worsley at his studio desk, looking off to one side" loading="lazy"><div class="copy"><p>Recognized as one of Canada’s leading producers and engineers, Ryan was nominated for Recording Engineer of the Year at the 2020 JUNO Awards and has received three Western Canadian Music Awards, one for Engineer of the Year in 2015, and two for Producer of the Year in 2019 and 2022.</p><p>His long-standing collaboration with JUNO Award-winners Dear Rouge (Universal Music Canada) includes producing, co-writing, and mixing their albums <i>Black To Gold</i> (2015), <i>PHASES</i> (2018), and <i>Spirit</i> (2022), achieving five Top 10 singles on the Canadian Alternative Chart including a #1 hit with <i>Fake Fame</i> (2022). Ryan also produced, co-wrote, and mixed MONOWHALES’ breakout album <i>Daytona Bleach</i>, which delivered three Top 5 singles on Canadian rock radio and earned the band the JUNO Award for Breakthrough Group of the Year (2022).</p><p>Beyond these projects, he has worked with artists including Willow, Said The Whale (Arts &amp; Crafts), Hotel Mira (Light Organ), Mathew V (604 Records), The Royal Foundry, and Shaun Frank. His work is defined by an ear for detail, a deep respect for artistry, and an ability to elevate each project into something timeless and sonically compelling.</p></div></section>
+<section class="work" id="work"><h2 class="rough">Past work</h2>
 <ul class="list"><li><a href="https://open.spotify.com/track/3L19Tlx8u3XO9ZpF4CnUog" target="_blank" rel="noopener"><b>Dear Rouge</b><span>Fake Fame</span></a></li><li><a href="https://open.spotify.com/track/4l6OcAH4QqJWzkkxdrQdxz" target="_blank" rel="noopener"><b>MONOWHALES</b><span>All or Nothing</span></a></li><li><a href="https://open.spotify.com/track/7GVgDSeuspSUANtLBmZi0D" target="_blank" rel="noopener"><b>WILLOW</b><span>Come Home</span></a></li><li><a href="https://open.spotify.com/track/3zRLT14uuxZCDD60L4sZL5" target="_blank" rel="noopener"><b>Said The Whale</b><span>Confidence</span></a></li><li><a href="https://open.spotify.com/track/3hUIWeIiRr12i4afab6fcX" target="_blank" rel="noopener"><b>Hotel Mira</b><span>Fever Pitch</span></a></li><li><a href="https://open.spotify.com/track/5XN2c8p3HqIdWvJo9xA8Lj" target="_blank" rel="noopener"><b>Mathew V</b><span>The Coast</span></a></li><li><a href="https://open.spotify.com/track/45JgcieJ8mnGWp7bylD3tK" target="_blank" rel="noopener"><b>The Royal Foundry</b><span>I Don’t Wanna Talk</span></a></li><li><a href="https://open.spotify.com/track/0pJVXYgIHswjzmIJageosD" target="_blank" rel="noopener"><b>Shaun Frank</b><span>Take Me Over</span></a></li><li><a href="https://open.spotify.com/track/7nNq5Q2Khh1bOyF1QQFLjd" target="_blank" rel="noopener"><b>Luca Fogale</b><span>Every Colour</span></a></li><li><a href="https://open.spotify.com/track/4Wf30YTFzXhkMqI0j6jb7C" target="_blank" rel="noopener"><b>John Muirhead</b><span>Colours In My Head</span></a></li><li><a href="https://open.spotify.com/track/66BlKevTMaUcInWvC95TLE" target="_blank" rel="noopener"><b>Fake Shark</b><span>Loser</span></a></li><li><a href="https://open.spotify.com/track/7rV8dlbAAj4pLdrfmgb4Jb" target="_blank" rel="noopener"><b>Madison Olds</b><span>Best Part of Me</span></a></li></ul>
 <iframe title="Ryan Worsley’s reel on Spotify" src="https://open.spotify.com/embed/playlist/2qHyWv8N80QIfNJ0oLCqRy?theme=0" height="560" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
 </section></main>
-<footer class="foot" id="contact"><span>Ryan Worsley, Echoplant Sound</span><a href="https://www.enlightenedmanagement.com" target="_blank" rel="noopener">Management: Enlightened Management</a></footer>
+<footer class="foot" id="contact"><img src="img/studio.jpg" alt="The control room at Echoplant Sound" loading="lazy"><h2 class="rough">Contact</h2><div><a href="https://www.enlightenedmanagement.com" target="_blank" rel="noopener">Management: Enlightened Management</a><span>Ryan Worsley, Echoplant Sound</span></div></footer>
 </body></html>
