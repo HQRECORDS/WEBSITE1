@@ -4,52 +4,89 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Ryan Worsley</title>
 <meta name="description" content="Ryan Worsley, record producer, engineer and mixer.">
+<meta property="og:title" content="Ryan Worsley"><meta property="og:description" content="Record producer, engineer and mixer.">
+<meta property="og:image" content="https://hqrecords.io/RW2/img/share.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0e0909">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Nunito:wght@900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,800;1,400&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}img{display:block;max-width:100%}a{color:inherit}iframe{border:0;display:block;width:100%}
 ul{list-style:none;padding:0}
 
-body{background:#f1f1ef;color:#111;font:400 17px/1.55 "Courier Prime",Courier,monospace;overflow-x:hidden}
-header{position:relative;padding:3vw 3vw 0}
-h1{font:400 clamp(90px,28.6vw,620px)/.98 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.015em;margin-left:-.02em;white-space:nowrap}
+body{background:#0e0909;color:#efe6da;font:400 17px/1.65 Archivo,Helvetica,Arial,sans-serif}
+.rough{font-weight:800;letter-spacing:-.045em;line-height:.93;filter:url(#rough)}
+header{position:relative;height:100svh;min-height:560px;overflow:hidden}
+header img{width:100%;height:100%;object-fit:cover;object-position:72% 30%}
+header:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#0e0909 2%,rgba(14,9,9,.55) 34%,rgba(14,9,9,0) 66%),linear-gradient(to right,rgba(120,10,14,.42),rgba(120,10,14,0) 58%)}
+h1{position:absolute;z-index:1;left:4vw;bottom:5vh;font-size:clamp(72px,min(16vw,31vh),270px)}
 h1 span{display:block}
-h1 .b{font-size:.62em;line-height:1.02;color:#e3261b}
-.me{position:absolute;right:0;top:3vw;width:47vw;mix-blend-mode:multiply}
-.tape{display:inline-block;background:#141414;color:#fff;font:900 17px/1 Nunito,sans-serif;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;padding:10px 14px 9px;text-shadow:0 0 2px rgba(255,255,255,.75);box-shadow:inset 0 2px 0 #3b3b3b,inset 0 -2px 0 #000}
-a.tape:hover{background:#e3261b;box-shadow:inset 0 2px 0 #f0665d,inset 0 -2px 0 #a81810}
-.bio{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;padding:clamp(60px,8vw,130px) 3vw 0}
-.lead{grid-column:1/7;font:400 clamp(32px,4vw,72px)/1.1 Anton,Impact,sans-serif;text-transform:uppercase;text-wrap:balance}
-.copy{grid-column:1/7;margin-top:40px;max-width:66ch}.copy p+p{margin-top:1.1em}
-.work{position:relative;background:#e3261b;padding:clamp(56px,7vw,110px) 3vw;margin-top:clamp(60px,8vw,130px)}
-.work img{position:absolute;right:2vw;bottom:0;width:min(38vw,640px);mix-blend-mode:multiply}
-h2{font:400 clamp(70px,13vw,240px)/1 Anton,Impact,sans-serif;text-transform:uppercase;margin-bottom:.22em}
-.panel{display:grid;grid-template-columns:repeat(2,1fr);gap:32px 24px;width:56%}
-.panel a{text-decoration:none;display:block}
-.panel li:nth-child(3n+1) .tape{transform:rotate(-1.1deg)}.panel li:nth-child(3n) .tape{transform:rotate(.8deg)}.panel li:nth-child(4n) .tape{transform:rotate(1.4deg)}
-.panel .song{display:block;margin-top:9px;font-weight:700}
-.panel a:hover .tape{background:#f1f1ef;color:#111;text-shadow:none;box-shadow:none}
-.reel{margin-top:64px}
-footer{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center;padding:44px 3vw}
-a:focus-visible{outline:3px solid #111;outline-offset:4px}
-@media(max-width:800px){
-header{padding:5vw 5vw 0}h1{font-size:47vw;line-height:1}h1 .b{font-size:.535em}
-.me{position:static;width:100%;margin-top:4vw}
-.bio{display:block;padding:44px 5vw 0}.copy{margin:28px 0 36px}
-.work,footer{padding-left:5vw;padding-right:5vw}.panel{grid-template-columns:1fr;gap:24px;width:100%}.work{padding-bottom:0}.work img{position:static;width:100%;margin-top:40px}.tape{font-size:15px}}
+nav{position:absolute;z-index:2;top:26px;left:4vw;right:4vw;display:flex;gap:28px;font-weight:500}
+nav a{text-decoration:none}nav a:hover,.foot a:hover{color:#ff4a3d}
+section{padding:clamp(72px,11vw,170px) 4vw 0}
+.bio{display:grid;grid-template-columns:5fr 6fr;gap:clamp(40px,5vw,80px) 6vw;align-items:end}
+.bio .lead{grid-column:1/-1;max-width:20em}.bio img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.lead{font-size:clamp(30px,5vw,80px);line-height:1.06;word-spacing:.06em;font-weight:800;letter-spacing:-.025em;text-wrap:balance}
+.copy p+p{margin-top:1.2em}.copy{max-width:62ch}
+h2{font-size:clamp(76px,9vw,150px);margin-bottom:.38em}
+.work{display:grid;grid-template-columns:6fr 5fr;gap:6vw;align-items:start}
+.work h2{grid-column:1/-1;margin-bottom:0}.work iframe{position:sticky;top:32px}
+.list a{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:11px 0;text-decoration:none;border-bottom:1px solid #3a2523}
+.list b{font-weight:800;font-size:clamp(21px,2.1vw,31px);letter-spacing:-.025em;line-height:1.15}
+.list span{color:#b9a79b;text-align:right}
+.list a:hover b,.list a:hover span{color:#ff4a3d}
+.foot{position:relative;margin-top:clamp(80px,11vw,170px);min-height:min(92svh,900px);display:flex;flex-direction:column;justify-content:flex-end;padding:0 4vw 36px;overflow:hidden}
+.foot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.foot:before{content:"";position:absolute;inset:-1px;z-index:1;background:linear-gradient(to bottom,#0e0909,rgba(14,9,9,0) 34%),linear-gradient(to top,#0e0909 4%,rgba(14,9,9,.5) 45%,rgba(14,9,9,0) 75%)}
+.foot>:not(img){position:relative;z-index:2}.foot h2{margin-bottom:.22em}
+.foot div{font-size:clamp(19px,1.9vw,27px);font-weight:500;line-height:1.4}.foot b{display:block;font-weight:800}
+.legal{padding:22px 4vw 26px;font-size:15px;color:#b9a79b}
+a:focus-visible{outline:2px solid #ff4a3d;outline-offset:4px}
+@media(max-width:800px){.bio,.work{grid-template-columns:1fr;gap:36px}.work iframe{position:static}.foot{min-height:78svh}.foot img{object-position:75% 50%}.foot div{font-size:min(19px,5vw)}.legal{padding-left:5vw}header img{object-position:50% 20%}h1{font-size:23vw;left:5vw}section,.foot{padding-left:5vw;padding-right:5vw}nav{left:5vw}}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.wall-s h2{margin-bottom:.38em}
+.wall{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.wall a{display:block;position:relative;text-decoration:none;container-type:inline-size}
+.wall img{width:100%;aspect-ratio:1;object-fit:cover}
+.info b{display:block;font-weight:800;letter-spacing:-.02em}
+.info ul{font-weight:800;letter-spacing:-.025em;line-height:1.08}
+.wall-s h3{margin:clamp(64px,7vw,110px) 0 28px;font-weight:800;font-size:clamp(28px,3.4vw,52px);line-height:1.08;letter-spacing:-.025em}
+.info{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:7cqw;background:rgba(14,9,9,.9);opacity:0;transition:opacity .18s}
+.wall a:focus-visible .info,.wall a.on .info{opacity:1}@media(hover:hover){.wall a:hover .info{opacity:1}}
+.info p{font-size:max(12.5px,5.2cqw);line-height:1.3}.info ul{font-size:8.2cqw}.info li{position:relative;padding-left:.72em}.info li:before{content:"•";position:absolute;left:0}.info li+li{margin-top:.34em}
+@media(max-width:800px){.wall{grid-template-columns:1fr 1fr;gap:12px}}
+
+.rough{font-weight:400;font-synthesis:none;letter-spacing:0;line-height:.95;text-transform:uppercase;filter:none}
+h1{font-size:clamp(64px,min(12vw,25vh),215px)}h2{font-size:clamp(50px,8vw,136px)}
+@media(min-width:801px){header img{object-position:60% 30%}}
+.foot img{object-position:50% 30%}
+@media(max-width:800px){h1{font-size:17vw}h2{font-size:13vw}.foot img{object-position:48% 30%}}
+h1 span,h2{display:flow-root}.rough img.w{position:static;display:block;width:auto;height:1.35em;max-width:none;margin:-.2em;object-fit:fill}
 </style></head>
 <body>
-<header><h1><span>Ryan</span><span class="b">Worsley</span></h1>
-<img class="me" src="img/ryan.png" alt="Halftone portrait of Ryan Worsley, arms folded over a chair"></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough" x="-2%" y="-5%" width="104%" height="110%">
+<feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="3" seed="4" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/>
+<feGaussianBlur in="d" stdDeviation="1.5"/><feComponentTransfer result="ink"><feFuncA type="linear" slope="7" intercept="-2.6"/></feComponentTransfer>
+<feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -11 8.3" result="specks"/>
+<feComposite in="ink" in2="specks" operator="in"/></filter></svg>
+<header>
+<nav><a href="#bio">Bio</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
+<picture><source media="(max-width:800px)" srcset="img/hero-m.jpg"><img src="img/hero.jpg" alt="Ryan Worsley in his studio"></picture>
+<h1 class="rough"><span><img class="w" src="img/h-ryan.png" alt="Ryan"></span> <span><img class="w" src="img/h-worsley.png" alt="Worsley"></span></h1>
+</header>
 <main>
-<section class="bio" id="bio"><p class="lead">For over two decades, Ryan Worsley has been honing his craft with precision, creativity, and relentless dedication.</p><div class="copy"><p>Recognized as one of Canada’s leading producers and engineers, Ryan was nominated for Recording Engineer of the Year at the 2020 JUNO Awards and has received three Western Canadian Music Awards, one for Engineer of the Year in 2015, and two for Producer of the Year in 2019 and 2022.</p><p>His long-standing collaboration with JUNO Award-winners Dear Rouge (Universal Music Canada) includes producing, co-writing, and mixing their albums <i>Black To Gold</i> (2015), <i>PHASES</i> (2018), and <i>Spirit</i> (2022), achieving five Top 10 singles on the Canadian Alternative Chart including a #1 hit with <i>Fake Fame</i> (2022). Ryan also produced, co-wrote, and mixed MONOWHALES’ breakout album <i>Daytona Bleach</i>, which delivered three Top 5 singles on Canadian rock radio and earned the band the JUNO Award for Breakthrough Group of the Year (2022).</p><p>Beyond these projects, he has worked with artists including Willow, Said The Whale (Arts &amp; Crafts), Hotel Mira (Light Organ), Mathew V (604 Records), The Royal Foundry, and Shaun Frank. His work is defined by an ear for detail, a deep respect for artistry, and an ability to elevate each project into something timeless and sonically compelling.</p></div>
-</section>
-<section class="work" id="work"><h2>Past work</h2>
-<ul class="panel"><li><a href="https://open.spotify.com/track/3L19Tlx8u3XO9ZpF4CnUog" target="_blank" rel="noopener"><span class="tape">Dear Rouge</span><span class="song">Fake Fame</span></a></li><li><a href="https://open.spotify.com/track/4l6OcAH4QqJWzkkxdrQdxz" target="_blank" rel="noopener"><span class="tape">MONOWHALES</span><span class="song">All or Nothing</span></a></li><li><a href="https://open.spotify.com/track/7GVgDSeuspSUANtLBmZi0D" target="_blank" rel="noopener"><span class="tape">WILLOW</span><span class="song">Come Home</span></a></li><li><a href="https://open.spotify.com/track/3zRLT14uuxZCDD60L4sZL5" target="_blank" rel="noopener"><span class="tape">Said The Whale</span><span class="song">Confidence</span></a></li><li><a href="https://open.spotify.com/track/3hUIWeIiRr12i4afab6fcX" target="_blank" rel="noopener"><span class="tape">Hotel Mira</span><span class="song">Fever Pitch</span></a></li><li><a href="https://open.spotify.com/track/5XN2c8p3HqIdWvJo9xA8Lj" target="_blank" rel="noopener"><span class="tape">Mathew V</span><span class="song">The Coast</span></a></li><li><a href="https://open.spotify.com/track/45JgcieJ8mnGWp7bylD3tK" target="_blank" rel="noopener"><span class="tape">The Royal Foundry</span><span class="song">I Don’t Wanna Talk</span></a></li><li><a href="https://open.spotify.com/track/0pJVXYgIHswjzmIJageosD" target="_blank" rel="noopener"><span class="tape">Shaun Frank</span><span class="song">Take Me Over</span></a></li><li><a href="https://open.spotify.com/track/7nNq5Q2Khh1bOyF1QQFLjd" target="_blank" rel="noopener"><span class="tape">Luca Fogale</span><span class="song">Every Colour</span></a></li><li><a href="https://open.spotify.com/track/4Wf30YTFzXhkMqI0j6jb7C" target="_blank" rel="noopener"><span class="tape">John Muirhead</span><span class="song">Colours In My Head</span></a></li><li><a href="https://open.spotify.com/track/66BlKevTMaUcInWvC95TLE" target="_blank" rel="noopener"><span class="tape">Fake Shark</span><span class="song">Loser</span></a></li><li><a href="https://open.spotify.com/track/7rV8dlbAAj4pLdrfmgb4Jb" target="_blank" rel="noopener"><span class="tape">Madison Olds</span><span class="song">Best Part of Me</span></a></li></ul>
-<p class="reel"><a class="tape" href="https://open.spotify.com/playlist/2qHyWv8N80QIfNJ0oLCqRy" target="_blank" rel="noopener">Play the full reel on Spotify</a></p>
-<img src="img/chair.png" alt="Ryan Worsley seated on a folding chair" loading="lazy"></section>
-</main>
-<footer id="contact"><span>Ryan Worsley, Echoplant Sound</span><a class="tape" href="https://www.enlightenedmanagement.com" target="_blank" rel="noopener">Management</a></footer>
-</body></html>
+<section class="bio" id="bio"><p class="lead">For over two decades, Ryan Worsley has been honing his craft with precision, creativity, and relentless dedication.</p><img src="img/bio.jpg" alt="Ryan Worsley sitting in front of his studio desk" loading="lazy"><div class="copy"><p>Recognized as one of Canada’s leading producers and engineers, Ryan was nominated for Recording Engineer of the Year at the 2020 JUNO Awards and has received three Western Canadian Music Awards, one for Engineer of the Year in 2015, and two for Producer of the Year in 2019 and 2022.</p><p>His long-standing collaboration with JUNO Award-winners Dear Rouge (Universal Music Canada) includes producing, co-writing, and mixing their albums <i>Black To Gold</i> (2015), <i>PHASES</i> (2018), and <i>Spirit</i> (2022), achieving five Top 10 singles on the Canadian Alternative Chart including a #1 hit with <i>Fake Fame</i> (2022). Ryan also produced, co-wrote, and mixed MONOWHALES’ breakout album <i>Daytona Bleach</i>, which delivered three Top 5 singles on Canadian rock radio and earned the band the JUNO Award for Breakthrough Group of the Year (2022).</p><p>Beyond these projects, he has worked with artists including Willow, Said The Whale (Arts &amp; Crafts), Hotel Mira (Light Organ), Mathew V (604 Records), The Royal Foundry, and Shaun Frank. His work is defined by an ear for detail, a deep respect for artistry, and an ability to elevate each project into something timeless and sonically compelling.</p></div></section>
+<section class="wall-s" id="work"><h2 class="rough"><img class="w" src="img/h-past-work.png" alt="Past work"></h2>
+<ul class="wall"><li><a href="https://open.spotify.com/track/3L19Tlx8u3XO9ZpF4CnUog" target="_blank" rel="noopener"><img src="img/covers/dear-rouge.jpg" alt="Spirit by Dear Rouge, album cover" loading="lazy"><div class="info"><p><b>Dear Rouge</b>Spirit</p><ul><li>JUNO Award</li><li>“Fake Fame” - #1 Billboard Alt Rock</li></ul></div></a></li><li><a href="https://open.spotify.com/track/4l6OcAH4QqJWzkkxdrQdxz" target="_blank" rel="noopener"><img src="img/covers/monowhales.jpg" alt="Daytona Bleach by MONOWHALES, album cover" loading="lazy"><div class="info"><p><b>MONOWHALES</b>Daytona Bleach</p><ul><li>JUNO Award</li><li>3 Top 5 Singles</li><li>5M+ Streams</li><li>Multiple Adds at SiriusXM The Verge</li></ul></div></a></li><li><a href="https://open.spotify.com/track/4Wf30YTFzXhkMqI0j6jb7C" target="_blank" rel="noopener"><img src="img/covers/john-muirhead.jpg" alt="The Nomad &amp; The Never Ending Road by John Muirhead, album cover" loading="lazy"><div class="info"><p><b>John Muirhead</b>The Nomad &amp; The Never Ending Road</p><ul><li>7M+ Streams</li><li>Multiple Adds at SiriusXM North Americana</li></ul></div></a></li><li><a href="https://open.spotify.com/track/7rV8dlbAAj4pLdrfmgb4Jb" target="_blank" rel="noopener"><img src="img/covers/madison-olds.jpg" alt="Best Part of Me by Madison Olds, album cover" loading="lazy"><div class="info"><p><b>Madison Olds</b>Best Part of Me</p><ul><li>Top 20 Canadian Pop Radio</li></ul></div></a></li><li><a href="https://open.spotify.com/track/7GVgDSeuspSUANtLBmZi0D" target="_blank" rel="noopener"><img src="img/covers/willow.jpg" alt="lately I feel EVERYTHING by WILLOW, album cover" loading="lazy"><div class="info"><p><b>WILLOW</b>lately I feel EVERYTHING</p></div></a></li><li><a href="https://open.spotify.com/track/3zRLT14uuxZCDD60L4sZL5" target="_blank" rel="noopener"><img src="img/covers/said-the-whale.jpg" alt="As Long As Your Eyes Are Wide by Said The Whale, album cover" loading="lazy"><div class="info"><p><b>Said The Whale</b>As Long As Your Eyes Are Wide</p><ul><li>3 Top 5 Singles at Alt Rock Radio</li></ul></div></a></li><li><a href="https://open.spotify.com/track/3hUIWeIiRr12i4afab6fcX" target="_blank" rel="noopener"><img src="img/covers/hotel-mira.jpg" alt="Fever Pitch by Hotel Mira, album cover" loading="lazy"><div class="info"><p><b>Hotel Mira</b>Fever Pitch</p></div></a></li><li><a href="https://open.spotify.com/track/5XN2c8p3HqIdWvJo9xA8Lj" target="_blank" rel="noopener"><img src="img/covers/mathew-v.jpg" alt="The Coast by Mathew V, album cover" loading="lazy"><div class="info"><p><b>Mathew V</b>The Coast</p></div></a></li><li><a href="https://open.spotify.com/track/45JgcieJ8mnGWp7bylD3tK" target="_blank" rel="noopener"><img src="img/covers/royal-foundry.jpg" alt="Be Kind. Rewind. by The Royal Foundry, album cover" loading="lazy"><div class="info"><p><b>The Royal Foundry</b>Be Kind. Rewind.</p></div></a></li><li><a href="https://open.spotify.com/track/0pJVXYgIHswjzmIJageosD" target="_blank" rel="noopener"><img src="img/covers/shaun-frank.jpg" alt="Take Me Over by Shaun Frank, album cover" loading="lazy"><div class="info"><p><b>Shaun Frank</b>Take Me Over</p></div></a></li><li><a href="https://open.spotify.com/track/7nNq5Q2Khh1bOyF1QQFLjd" target="_blank" rel="noopener"><img src="img/covers/luca-fogale.jpg" alt="Nothing Is Lost by Luca Fogale, album cover" loading="lazy"><div class="info"><p><b>Luca Fogale</b>Nothing Is Lost</p></div></a></li><li><a href="https://open.spotify.com/track/66BlKevTMaUcInWvC95TLE" target="_blank" rel="noopener"><img src="img/covers/fake-shark.jpg" alt="Loser by Fake Shark, album cover" loading="lazy"><div class="info"><p><b>Fake Shark</b>Loser</p></div></a></li></ul>
+<h3>Listen to Ryan’s work here</h3>
+<iframe title="Ryan Worsley’s reel on Spotify" src="https://open.spotify.com/embed/playlist/2qHyWv8N80QIfNJ0oLCqRy?theme=0" height="480" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+</section></main>
+<footer class="foot" id="contact"><img src="img/contact.jpg" alt="Ryan Worsley smiling beside the mixing console" loading="lazy"><h2 class="rough"><img class="w" src="img/h-contact.png" alt="Contact"></h2><div><b>Management</b><a href="mailto:jordan@enlightenedmanagement.com">jordan@enlightenedmanagement.com</a></div></footer>
+<p class="legal">© 2026 Ryan Worsley</p>
+<script>
+if(matchMedia('(hover:none)').matches)document.addEventListener('click',e=>{
+const a=e.target.closest('.wall a'),o=document.querySelector('.wall a.on');
+if(o&&o!==a)o.classList.remove('on');
+if(a&&a!==o){e.preventDefault();a.classList.add('on')}})
+</script></body></html>
